@@ -17,7 +17,7 @@ class Remove5xxFields
   end
 
   def datafields
-    # Filter out all 5xx fields (tags starting with '5')
-    @record.datafields.reject { |field| field.tag.start_with?('5') }
+    # Filter out all 5xx fields (tags starting with '5'), except for '520'
+    @record.datafields.reject { |field| field.tag.start_with?('5') && field.tag != '520' }
   end
 end

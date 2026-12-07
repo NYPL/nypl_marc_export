@@ -8,6 +8,8 @@ class MARCCustomFieldSerialize
     result = @record.leader_string
     #changing 8th position to 'a'
     result[8] = 'a'
+    # change 18th position to 'i' (by default it gets exported as 'u')
+    result[18] = 'i'
     result
 
   end
