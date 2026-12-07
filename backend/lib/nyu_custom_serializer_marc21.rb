@@ -71,6 +71,8 @@ class MARCSerializer < ASpaceExport::Serializer
           xml.datafield(:tag => df.tag, :ind1 => df.ind1, :ind2 => df.ind2) {
 
             df.subfields.each do |sf|
+              # never export $0 (authority record control number) subfields
+              next if sf.code.to_s == '0'
 
               xml.subfield(:code => sf.code){
                 xml.text sf.text.gsub(/<[^>]*>/, ' ')

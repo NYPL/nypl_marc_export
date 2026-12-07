@@ -47,7 +47,7 @@ module ExportHelpers
       
       id = data['uri'] # top container uri
       indicator = data['indicator']
-      hash = { indicator: data['indicator'] }
+      hash = { type: data['type'], indicator: data['indicator'] }
       if data['barcode']
         barcode = { barcode: data['barcode'] }
         hash = hash.merge(barcode)
