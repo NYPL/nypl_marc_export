@@ -1,0 +1,129 @@
+@charset "utf-8";
+/* container labels printing css
+   the convention will be to use the same text for ids/classes as used for the label type in en.yml
+   example:
+   en:
+  top_container_labels:
+    _frontend:
+      bulk_operations:
+        label_type_dymo_30256: dymo-30256
+   
+   use "dymo-30256" as your id/class namespace
+ */
+/* generic layout */
+*::before,
+*::after{
+    box-sizing: border-box;
+}
+/* add the glyphicons in so we can add custom icons if desired */
+@font-face{
+    font-family: "Glyphicons Halflings";
+    src: url("/assets/glyphicons-halflings-regular.eot?#iefix") format("embedded-opentype"), url("/assets/glyphicons-halflings-regular.woff2") format("woff2"), url("/assets/glyphicons-halflings-regular.woff") format("woff"), url("/assets/glyphicons-halflings-regular.ttf") format("truetype"), url("/assets/glyphicons-halflings-regular.svg#glyphicons_halflingsregular") format("svg");
+}
+body{
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-size: 12pt;
+}
+.label{
+    position: relative;
+    text-align: center;
+}
+div.label > div{
+    font-size: 90%;
+    margin: 0 auto;
+    text-align: center;
+    width: 95%;
+}
+div.label .institution_name{
+    font-size: 90%;
+    font-weight: bold;
+    padding-top: 1.25em;
+}
+div.label .repository_name{
+    border-bottom: 3px solid #000;
+    font-size: 90%;
+    font-weight: bold;
+    padding-bottom: 5px;
+    white-space: pre-line;
+}
+div.label .resource_id{
+    font-weight: 700;
+    font-size: 120%;
+    padding: 25px 0;
+}
+/* type and indicator share one line, e.g. "Box 24" */
+div.label > div.type,
+div.label > div.indicator{
+    display: inline-block;
+    font-weight: 900;
+    font-size: 180%;
+    max-height: 100px;
+    width: auto;
+}
+div.label > div.type{
+    margin-right: 0.25em;
+}
+div.label .resource_title{
+    padding: 10px 0;
+    font-weight: 500;
+    font-size: 150%;
+}
+div.label:last-of-type{
+    page-break-after: avoid !important;
+}
+.avery-5164{
+    height: 3.333in;
+    width: 4in;
+}
+.avery-5164:nth-of-type(2n){
+    float: right;
+    padding-left: 0.125in;
+}
+.avery-5164:nth-of-type(2n+1){
+    clear: left;
+    float: left;
+    padding-right: 0.125in;
+}
+@media print{
+    .label:last-of-type{
+        page-break-after: avoid !important;
+    }
+    /*************************************************************** 
+        safari does some wierd margin things
+        adjust for that and then reset chrome
+    ****************************************************************/
+    .labels.safari-label{
+        margin-top: .25in !important;
+    }
+    .labels.chrome-label{
+        margin-top: 0in !important;
+    }
+    /*************************************************************
+        Set when the page breaks should occur for each label type. 
+        
+        Notice that the dymo is for every label
+        while the avery is after every 10th label.
+        
+        Note also that different browsers scale the printing differently
+        despite what *should* happen.
+     *************************************************************/
+    /********** avery 5164 **********/
+    .avery-5164:nth-of-type(6n){
+        page-break-after: always;
+    }
+    .avery-5164:nth-of-type(6n):last-of-type{
+        page-break-after: avoid;
+    }
+    /*************************************************************** 
+        safari does some wierd scaling things
+        adjust for that and then reset chrome
+    ****************************************************************/
+    .avery-5164.safari-label{
+        width: 3.7in !important;
+        height: 3.15in !important;
+    }
+    .avery-5164.chrome-label{
+        width: 4in !important;
+        height: 3.333in !important;
+    }
+}
